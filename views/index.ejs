@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <div id="waitingOverlay" class="state-overlay">
+      <div class="overlay-card">
+        <div class="spinner-piece">♛</div>
+        <h2 id="waitingTitle" class="overlay-title">Waiting for opponent<span class="dots"><span>.</span><span>.</span><span>.</span></span></h2>
+        <p id="waitingRole" class="overlay-subtitle">Assigning your role...</p>
+        <p id="waitingSubtext" class="overlay-hint"></p>
+      </div>
+    </div>
+
+    <div id="startOverlay" class="state-overlay hidden">
+      <div class="overlay-card start-card">
+        <h2 class="overlay-title">Game Starting!</h2>
+        <div id="countdownNumber" class="countdown-number">3</div>
+      </div>
+    </div>
+
+    <div id="gameOverOverlay" class="state-overlay hidden">
+      <div class="overlay-card game-over-card">
+        <div class="trophy">🏆</div>
+        <h2 class="checkmate-title">Checkmate!</h2>
+        <p id="winnerText" class="winner-text"></p>
+        <p id="loserText" class="overlay-subtitle"></p>
+        <p id="rematchStatus" class="overlay-hint"></p>
+        <div class="game-over-actions">
+          <button id="playAgainBtn" class="action-btn play-again-btn">Play Again</button>
+          <button id="leaveGameBtn" class="action-btn leave-game-btn">Leave Game</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full h-screen flex flex-col items-center justify-center gap-4 bg-zinc-800">
+      <div class="turn-indicator" id="turnIndicator">White to move</div>
+      <div class="move-notification" id="moveNotification" aria-live="polite"></div>
+      <div id="boardContainer" class="board-container">
+        <div class="chessboard w-96 h-96 bg-zinc-600"></div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.socket.io/4.8.3/socket.io.min.js"
+      integrity="sha384-kzavj5fiMwLKzzD1f8S7TeoVIEi7uKHvbTA3ueZkrzYq75pNQUiUi6Dy98Q3fxb0"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"
+      integrity="sha512-xRllwz2gdZciIB+AkEbeq+gVhX8VB8XsfqeFbUh+SzHlN96dEduwtTuVuc2u9EROlmW9+yhRlxjif66ORpsgVA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="/js/chessgame.js"></script>
+  </body>
+</html>

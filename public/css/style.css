@@ -1,0 +1,323 @@
+.chessboard {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  width: 400px;
+  height: 400px;
+  transform: rotate(0deg);
+}
+
+.piece.black {
+  color: #1a1a1a;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.6));
+}
+
+.piece.white {
+  color: #ffffff;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 1));
+}
+
+.flipped {
+  transform: rotate(180deg);
+}
+
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.square.light {
+  background-color: #f0d9b5;
+}
+
+.square.dark {
+  background-color: #b58863;
+}
+
+.square.in-check {
+  background-color: #e74c3c;
+}
+
+.piece {
+  font-size: 36px;
+  cursor: pointer;
+}
+
+.piece.draggable {
+  cursor: grab;
+}
+
+.dragging {
+  opacity: 0.5;
+}
+
+/* Rotate pieces for black player */
+.flipped .piece {
+  transform: rotate(180deg);
+}
+
+.turn-indicator {
+  min-width: 160px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.9);
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.board-container {
+  opacity: 1;
+}
+
+.board-slide-in {
+  animation: boardSlideIn 0.5s ease both;
+}
+
+.state-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 20% 20%, #242447 0%, #1a1a2e 55%, #0f0f1a 100%);
+}
+
+.state-overlay.hidden {
+  display: none;
+}
+
+.overlay-card {
+  width: min(90vw, 520px);
+  padding: 28px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 18px;
+  background: rgba(8, 8, 15, 0.85);
+  text-align: center;
+  color: #f5e8bf;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.overlay-title {
+  margin: 8px 0 6px;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700;
+  color: #d4af37;
+}
+
+.overlay-subtitle {
+  margin: 8px 0;
+  font-size: 18px;
+  color: #f2e8c7;
+}
+
+.overlay-hint {
+  min-height: 22px;
+  margin: 4px 0 0;
+  color: #cfc8a8;
+  font-size: 15px;
+}
+
+.spinner-piece {
+  font-size: 54px;
+  color: #d4af37;
+  animation: spinPiece 1.4s linear infinite;
+}
+
+.dots span {
+  animation: dotPulse 1.2s infinite;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.start-card {
+  width: min(80vw, 440px);
+}
+
+.countdown-number {
+  margin-top: 8px;
+  font-size: clamp(56px, 12vw, 92px);
+  color: #f4cf66;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.count-animate {
+  animation: countScale 0.55s ease both;
+}
+
+.fade-out {
+  animation: fadeOut 0.35s ease forwards;
+}
+
+.game-over-card .trophy {
+  font-size: 62px;
+  animation: trophyFloat 1.8s ease-in-out infinite;
+}
+
+.checkmate-title {
+  margin: 10px 0;
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 800;
+  background: linear-gradient(90deg, #7a5f12, #ffe08a, #7a5f12);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.2s linear infinite;
+}
+
+.winner-text {
+  margin: 8px 0;
+  font-size: 24px;
+  color: #f8e7b7;
+  font-weight: 700;
+}
+
+.game-over-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.show-actions .game-over-actions {
+  animation: actionIn 0.45s ease forwards;
+}
+
+.action-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.play-again-btn {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.leave-game-btn {
+  background: transparent;
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+.move-notification {
+  min-height: 24px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fca5a5;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.move-notification.show {
+  opacity: 1;
+}
+
+.move-notification.error {
+  color: #fecaca;
+  background: rgba(185, 28, 28, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+@keyframes dotPulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes countScale {
+  0% {
+    transform: scale(2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200%;
+  }
+  100% {
+    background-position: 200%;
+  }
+}
+
+@keyframes boardSlideIn {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes spinPiece {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes trophyFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes actionIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
